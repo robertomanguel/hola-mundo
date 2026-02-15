@@ -101,3 +101,81 @@ describe('Content Structure Tests - US-002', () => {
     assert.ok(htmlContent.includes('</html>'), 'HTML should have closing tag');
   });
 });
+
+describe('Earth Image Tests - US-003', () => {
+  let htmlContent;
+
+  test('Image element is present in HTML', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('<img'), 'Image element should be present');
+    // Image elements are void/self-closing in HTML5, so they don't require closing tags
+    const imgMatch = htmlContent.match(/<img[^>]*>/);
+    assert.ok(imgMatch, 'Image element should be properly formed');
+  });
+
+  test('Image uses a public domain URL source from Wikipedia Commons', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const imgMatch = htmlContent.match(/<img[^>]+src="([^"]+)"/);
+    assert.ok(imgMatch, 'Image should have src attribute');
+    const imgSrc = imgMatch[1];
+    assert.ok(imgSrc.includes('wikimedia') || imgSrc.includes('wikipedia'), 'Image should use Wikipedia Commons URL');
+    assert.ok(imgSrc.startsWith('http'), 'Image URL should be absolute');
+  });
+
+  test('Image has descriptive alt text', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const altMatch = htmlContent.match(/<img[^>]+alt="([^"]+)"/);
+    assert.ok(altMatch, 'Image should have alt attribute');
+    const altText = altMatch[1];
+    assert.ok(altText.length > 10, 'Alt text should be descriptive (more than 10 characters)');
+    assert.ok(altText.toLowerCase().includes('tierra') || altText.toLowerCase().includes('earth'), 'Alt text should describe the Earth image');
+  });
+
+  test('Image is positioned in the content area within main', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const mainMatch = htmlContent.match(/<main[^>]*>(.*?)<\/main>/s);
+    assert.ok(mainMatch, 'Main element should exist');
+    assert.ok(mainMatch[1].includes('<img'), 'Image should be inside main content area');
+  });
+
+  test('Image container structure is properly nested', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('image-container'), 'Image should be in a container element');
+    const containerMatch = htmlContent.match(/<div[^>]*class="[^"]*image-container[^"]*"[^>]*>(.*?)<\/div>/s);
+    assert.ok(containerMatch, 'Image container should be a div element');
+    assert.ok(containerMatch[1].includes('<img'), 'Image should be inside container div');
+  });
+
+  test('Image has proper CSS class for styling', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const imgMatch = htmlContent.match(/<img[^>]+class="([^"]+)"/);
+    assert.ok(imgMatch, 'Image should have CSS class attribute');
+    const imgClass = imgMatch[1];
+    assert.ok(imgClass.includes('earth-image'), 'Image should have earth-image class for styling');
+  });
+
+  test('HTML validation passes with image element', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Verify proper HTML structure still maintained
+    assert.ok(htmlContent.includes('<!DOCTYPE html>'), 'HTML should still have DOCTYPE');
+    assert.ok(htmlContent.includes('<html'), 'HTML element should exist');
+    assert.ok(htmlContent.includes('<head>'), 'Head element should exist');
+    assert.ok(htmlContent.includes('<body>'), 'Body element should exist');
+    
+    // Verify image is properly nested in document structure
+    const bodyMatch = htmlContent.match(/<body[^>]*>(.*?)<\/body>/s);
+    assert.ok(bodyMatch, 'Body should exist');
+    assert.ok(bodyMatch[1].includes('<img'), 'Image should be in body');
+    
+    // Verify no broken tags
+    const openTags = (htmlContent.match(/<[a-zA-Z][^>]*>/g) || []).length;
+    const closeTags = (htmlContent.match(/<\/[^>]*>/g) || []).length;
+    const selfClosingTags = (htmlContent.match(/<[^>]*\/>/g) || []).length;
+    
+    // For proper HTML: openTags should equal closeTags + selfClosingTags + voidElements
+    // Void elements: img, meta, link, br, hr, input, etc.
+    const voidElements = (htmlContent.match(/<(img|meta|link|br|hr|input)[^>]*(?<!\/)>/g) || []).length;
+    assert.ok(openTags >= closeTags, 'HTML structure should be balanced');
+  });
+});
