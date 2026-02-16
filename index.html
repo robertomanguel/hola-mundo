@@ -93,7 +93,7 @@
             border-color: rgba(255, 255, 255, 1);
         }
         
-        /* Responsive design - US-004 & US-005 */
+        /* Responsive design - US-004, US-005 & US-007 */
         @media (max-width: 768px) {
             body {
                 padding: 10px;
@@ -104,42 +104,109 @@
             
             main {
                 padding: 1.5rem 1rem;
-                border-radius: 0;
+                border-radius: 4px;
                 /* Ensure full width on mobile within padding - US-005 */
                 max-width: none;
+                /* Enhanced mobile layout - US-007 */
+                box-shadow: 0 1px 6px rgba(0, 0, 0, 0.1);
             }
             
             h1 {
                 font-size: 2.5rem;
                 margin-bottom: 1.5rem;
+                /* Improved mobile readability - US-007 */
+                line-height: 1.2;
+                letter-spacing: -0.01em;
             }
             
             .image-container {
                 margin: 1.5rem 0;
                 padding: 0.5rem;
+                /* Enhanced touch target area - US-007 */
+                min-height: 44px;
             }
             
             .earth-image {
                 width: 220px;
                 max-width: 90%;
+                /* Improved mobile interaction - US-007 */
+                touch-action: manipulation;
             }
         }
         
         @media (max-width: 480px) {
+            body {
+                padding: 8px;
+                font-size: 14px;
+            }
+            
             h1 {
                 font-size: 2rem;
                 line-height: 1.2;
+                /* Better mobile readability - US-007 */
+                margin-bottom: 1rem;
             }
             
             main {
-                padding: 1rem 0.5rem;
+                padding: 1rem 0.75rem;
                 /* Maintain centered layout on small screens - US-005 */
                 max-width: none;
+                border-radius: 4px;
+            }
+            
+            .image-container {
+                margin: 1rem 0;
+                padding: 0.25rem;
             }
             
             .earth-image {
                 width: 180px;
                 max-width: 85%;
+            }
+        }
+        
+        /* Enhanced mobile support for very small screens - US-007 */
+        @media (max-width: 320px) {
+            body {
+                padding: 5px;
+                font-size: 14px;
+                /* Ensure minimum spacing for readability */
+                line-height: 1.5;
+            }
+            
+            main {
+                padding: 0.75rem 0.5rem;
+                border-radius: 2px;
+                /* Reduce shadow for minimal design on small screens */
+                box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+            }
+            
+            h1 {
+                font-size: 1.75rem;
+                line-height: 1.2;
+                margin-bottom: 0.75rem;
+                /* Prevent text from wrapping unnecessarily */
+                word-break: keep-all;
+                hyphens: none;
+            }
+            
+            .image-container {
+                margin: 0.75rem 0;
+                padding: 0.25rem;
+                /* Ensure adequate touch target size */
+                min-height: 44px;
+            }
+            
+            .earth-image {
+                width: 140px;
+                max-width: 80%;
+                /* Optimize for touch on small screens */
+                touch-action: manipulation;
+            }
+            
+            .earth-image:hover {
+                /* Reduce hover effects on very small screens */
+                transform: scale(1.05);
             }
         }
     </style>

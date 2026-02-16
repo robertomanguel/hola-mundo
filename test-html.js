@@ -687,3 +687,290 @@ describe('Earth Image Styling and Positioning Tests - US-006', () => {
     assert.ok(!cssContent.includes('undefined'), 'CSS should not have undefined values');
   });
 });
+
+describe('Mobile Responsive Design Tests - US-007', () => {
+  let htmlContent;
+
+  test('320px breakpoint exists for very small mobile devices', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for 320px media query
+    assert.ok(htmlContent.includes('@media (max-width: 320px)'), 
+             'Should have 320px media query breakpoint for very small mobile devices');
+  });
+
+  test('Text remains readable without horizontal scrolling on mobile', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for responsive font sizing
+    const media320Start = htmlContent.indexOf('@media (max-width: 320px)');
+    assert.ok(media320Start !== -1, '320px media query should exist');
+    
+    // Extract 320px media query content
+    const media320OpenBrace = htmlContent.indexOf('{', media320Start);
+    let braceCount = 1;
+    let pos = media320OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile320Content = htmlContent.substring(media320OpenBrace + 1, pos - 1);
+    
+    // Check for proper h1 responsive sizing
+    assert.ok(mobile320Content.includes('h1') && mobile320Content.includes('font-size:'), 
+             '320px breakpoint should include responsive h1 font sizing');
+    
+    // Check for word-break prevention
+    assert.ok(mobile320Content.includes('word-break:') && mobile320Content.includes('keep-all'), 
+             'Should prevent unnecessary word breaking on small screens');
+    
+    // Check for hyphenation control
+    assert.ok(mobile320Content.includes('hyphens:') && mobile320Content.includes('none'), 
+             'Should control hyphenation for better readability');
+  });
+
+  test('Image scales appropriately on small screens', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check 768px breakpoint for image scaling
+    const media768Start = htmlContent.indexOf('@media (max-width: 768px)');
+    const media768OpenBrace = htmlContent.indexOf('{', media768Start);
+    let braceCount = 1;
+    let pos = media768OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile768Content = htmlContent.substring(media768OpenBrace + 1, pos - 1);
+    assert.ok(mobile768Content.includes('.earth-image') && mobile768Content.includes('width:'), 
+             'Should have responsive image width for 768px screens');
+    assert.ok(mobile768Content.includes('max-width:') && mobile768Content.includes('90%'), 
+             'Should limit image to 90% max-width on tablets');
+    
+    // Check 480px breakpoint
+    const media480Start = htmlContent.indexOf('@media (max-width: 480px)');
+    const media480OpenBrace = htmlContent.indexOf('{', media480Start);
+    braceCount = 1;
+    pos = media480OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile480Content = htmlContent.substring(media480OpenBrace + 1, pos - 1);
+    assert.ok(mobile480Content.includes('.earth-image'), 
+             'Should have responsive image sizing for 480px screens');
+    
+    // Check 320px breakpoint
+    const media320Start = htmlContent.indexOf('@media (max-width: 320px)');
+    const media320OpenBrace = htmlContent.indexOf('{', media320Start);
+    braceCount = 1;
+    pos = media320OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile320Content = htmlContent.substring(media320OpenBrace + 1, pos - 1);
+    assert.ok(mobile320Content.includes('.earth-image') && mobile320Content.includes('width:'), 
+             'Should have specific image sizing for very small 320px screens');
+    assert.ok(mobile320Content.includes('max-width:') && mobile320Content.includes('80%'), 
+             'Should limit image to 80% max-width on very small screens');
+  });
+
+  test('Layout remains centered on mobile devices', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Verify base flexbox centering exists
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body styles should exist');
+    const bodyStyles = bodyMatch[0];
+    assert.ok(bodyStyles.includes('display:') && bodyStyles.includes('flex'), 
+             'Body should use flexbox for centering');
+    assert.ok(bodyStyles.includes('justify-content:') && bodyStyles.includes('center') && 
+             bodyStyles.includes('align-items:') && bodyStyles.includes('center'), 
+             'Flexbox centering should work on all screen sizes including mobile');
+    
+    // Check mobile media queries maintain centering
+    const media768Start = htmlContent.indexOf('@media (max-width: 768px)');
+    const media768OpenBrace = htmlContent.indexOf('{', media768Start);
+    let braceCount = 1;
+    let pos = media768OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile768Content = htmlContent.substring(media768OpenBrace + 1, pos - 1);
+    assert.ok(mobile768Content.includes('min-height:') && mobile768Content.includes('100vh'), 
+             'Should maintain viewport height centering on mobile');
+  });
+
+  test('Touch targets are appropriately sized', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for touch target sizing in mobile media queries
+    const media768Start = htmlContent.indexOf('@media (max-width: 768px)');
+    const media768OpenBrace = htmlContent.indexOf('{', media768Start);
+    let braceCount = 1;
+    let pos = media768OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile768Content = htmlContent.substring(media768OpenBrace + 1, pos - 1);
+    assert.ok(mobile768Content.includes('min-height:') && mobile768Content.includes('44px'), 
+             'Image container should have minimum 44px height for adequate touch targets');
+    assert.ok(mobile768Content.includes('touch-action:') && mobile768Content.includes('manipulation'), 
+             'Should optimize touch interaction on mobile');
+    
+    // Check 320px breakpoint for touch targets
+    const media320Start = htmlContent.indexOf('@media (max-width: 320px)');
+    const media320OpenBrace = htmlContent.indexOf('{', media320Start);
+    braceCount = 1;
+    pos = media320OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile320Content = htmlContent.substring(media320OpenBrace + 1, pos - 1);
+    assert.ok(mobile320Content.includes('min-height:') && mobile320Content.includes('44px'), 
+             'Should maintain adequate touch targets on very small screens');
+    assert.ok(mobile320Content.includes('touch-action:') && mobile320Content.includes('manipulation'), 
+             'Should optimize touch interaction on very small screens');
+  });
+
+  test('Page displays correctly on mobile devices (320px+)', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for proper viewport configuration
+    assert.ok(htmlContent.includes('name="viewport"') && htmlContent.includes('width=device-width'), 
+             'Should have proper viewport meta tag for mobile display');
+    
+    // Check for complete responsive breakpoint coverage
+    assert.ok(htmlContent.includes('@media (max-width: 768px)'), 'Should support tablet-sized devices');
+    assert.ok(htmlContent.includes('@media (max-width: 480px)'), 'Should support small mobile devices');
+    assert.ok(htmlContent.includes('@media (max-width: 320px)'), 'Should support very small mobile devices (320px+)');
+    
+    // Verify responsive body styling
+    const media320Start = htmlContent.indexOf('@media (max-width: 320px)');
+    const media320OpenBrace = htmlContent.indexOf('{', media320Start);
+    let braceCount = 1;
+    let pos = media320OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile320Content = htmlContent.substring(media320OpenBrace + 1, pos - 1);
+    assert.ok(mobile320Content.includes('body') && mobile320Content.includes('padding:'), 
+             'Should adjust body padding for very small screens');
+    assert.ok(mobile320Content.includes('line-height:'), 
+             'Should ensure proper line height for readability on small screens');
+  });
+
+  test('Responsive padding and spacing work on mobile', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check 768px responsive spacing
+    const media768Start = htmlContent.indexOf('@media (max-width: 768px)');
+    const media768OpenBrace = htmlContent.indexOf('{', media768Start);
+    let braceCount = 1;
+    let pos = media768OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile768Content = htmlContent.substring(media768OpenBrace + 1, pos - 1);
+    assert.ok(mobile768Content.includes('main') && mobile768Content.includes('padding:'), 
+             'Main container should have responsive padding for mobile');
+    
+    // Check 480px responsive spacing
+    const media480Start = htmlContent.indexOf('@media (max-width: 480px)');
+    const media480OpenBrace = htmlContent.indexOf('{', media480Start);
+    braceCount = 1;
+    pos = media480OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile480Content = htmlContent.substring(media480OpenBrace + 1, pos - 1);
+    assert.ok(mobile480Content.includes('main') && mobile480Content.includes('padding:'), 
+             'Should have adjusted padding for small mobile screens');
+    
+    // Check 320px responsive spacing
+    const media320Start = htmlContent.indexOf('@media (max-width: 320px)');
+    const media320OpenBrace = htmlContent.indexOf('{', media320Start);
+    braceCount = 1;
+    pos = media320OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile320Content = htmlContent.substring(media320OpenBrace + 1, pos - 1);
+    assert.ok(mobile320Content.includes('main') && mobile320Content.includes('padding:'), 
+             'Should have minimal padding for very small screens');
+    assert.ok(mobile320Content.includes('body') && mobile320Content.includes('padding:'), 
+             'Should optimize body padding for very small screens');
+  });
+
+  test('Mobile-optimized hover effects are implemented', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for optimized hover effects on small screens
+    const media320Start = htmlContent.indexOf('@media (max-width: 320px)');
+    const media320OpenBrace = htmlContent.indexOf('{', media320Start);
+    let braceCount = 1;
+    let pos = media320OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile320Content = htmlContent.substring(media320OpenBrace + 1, pos - 1);
+    assert.ok(mobile320Content.includes('.earth-image:hover'), 
+             'Should have mobile-optimized hover effects for very small screens');
+    assert.ok(mobile320Content.includes('transform:') && mobile320Content.includes('scale(1.05)'), 
+             'Should reduce hover transform scale for better mobile experience');
+  });
+
+  test('HTML validation passes with enhanced mobile responsive design', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Verify document structure is intact
+    assert.ok(htmlContent.includes('<!DOCTYPE html>'), 'DOCTYPE should be present');
+    assert.ok(htmlContent.includes('<html'), 'HTML element should exist');
+    assert.ok(htmlContent.includes('<head>'), 'Head should exist');
+    assert.ok(htmlContent.includes('<body>'), 'Body should exist');
+    
+    // Verify CSS is valid
+    const styleMatch = htmlContent.match(/<style[^>]*>(.*?)<\/style>/s);
+    assert.ok(styleMatch, 'Style content should exist');
+    const cssContent = styleMatch[1];
+    
+    // Check for balanced braces
+    const openBraces = (cssContent.match(/{/g) || []).length;
+    const closeBraces = (cssContent.match(/}/g) || []).length;
+    assert.strictEqual(openBraces, closeBraces, 'CSS should have balanced braces');
+    
+    // Verify media query syntax is valid
+    const mediaQueries = cssContent.match(/@media[^{]*{/g) || [];
+    assert.ok(mediaQueries.length >= 3, 'Should have at least 3 media queries for responsive design');
+    
+    // Check for valid CSS properties
+    assert.ok(!cssContent.includes('undefined'), 'CSS should not have undefined values');
+    assert.ok(!cssContent.includes('null'), 'CSS should not have null values');
+    
+    // Verify mobile-specific properties are valid
+    assert.ok(cssContent.includes('touch-action:'), 'Should include touch-action properties');
+    assert.ok(cssContent.includes('word-break:'), 'Should include word-break properties');
+    assert.ok(cssContent.includes('hyphens:'), 'Should include hyphens properties');
+  });
+});
