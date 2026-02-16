@@ -179,3 +179,133 @@ describe('Earth Image Tests - US-003', () => {
     assert.ok(openTags >= closeTags, 'HTML structure should be balanced');
   });
 });
+
+describe('Typography and Layout Styles Tests - US-004', () => {
+  let htmlContent;
+
+  test('CSS is embedded in HTML head section', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const headMatch = htmlContent.match(/<head[^>]*>(.*?)<\/head>/s);
+    assert.ok(headMatch, 'Head element should exist');
+    assert.ok(headMatch[1].includes('<style>'), 'CSS should be embedded in style tags within head');
+    assert.ok(headMatch[1].includes('</style>'), 'Style section should have closing tag');
+  });
+
+  test('Modern, web-safe font is applied', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    // Check for modern font stack
+    assert.ok(htmlContent.includes('font-family:'), 'Font family should be defined in CSS');
+    assert.ok(htmlContent.includes('-apple-system'), 'Modern font stack should include Apple system font');
+    assert.ok(htmlContent.includes('BlinkMacSystemFont'), 'Font stack should include Blink Mac system font');
+    assert.ok(htmlContent.includes('Segoe UI'), 'Font stack should include Segoe UI');
+    assert.ok(htmlContent.includes('Roboto'), 'Font stack should include Roboto');
+    assert.ok(htmlContent.includes('sans-serif'), 'Font stack should have sans-serif fallback');
+  });
+
+  test('Heading text is large and prominent', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    // Check for h1 styling
+    assert.ok(htmlContent.includes('h1'), 'H1 styling should be defined');
+    const h1Match = htmlContent.match(/h1\s*{[^}]*}/s);
+    assert.ok(h1Match, 'H1 should have CSS styling');
+    const h1Styles = h1Match[0];
+    
+    // Check for large font size (should be in rem or px > 24px)
+    assert.ok(h1Styles.includes('font-size:') && 
+             (h1Styles.includes('rem') || h1Styles.includes('px')), 'H1 should have large font size defined');
+    
+    // Check for prominent styling
+    assert.ok(h1Styles.includes('font-weight:') || h1Styles.includes('color:'), 
+             'H1 should have prominent styling (weight or color)');
+  });
+
+  test('Basic layout structure is styled', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for main container styling
+    const mainMatch = htmlContent.match(/main\s*{[^}]*}/s);
+    assert.ok(mainMatch, 'Main container should have CSS styling');
+    const mainStyles = mainMatch[0];
+    
+    // Check for layout properties
+    assert.ok(mainStyles.includes('max-width:') || mainStyles.includes('width:'), 
+             'Main container should have width constraints');
+    assert.ok(mainStyles.includes('margin:') || mainStyles.includes('text-align:'), 
+             'Main container should have centering/alignment styles');
+    
+    // Check for body layout
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body should have CSS styling');
+    const bodyStyles = bodyMatch[0];
+    assert.ok(bodyStyles.includes('margin:') && bodyStyles.includes('padding:'), 
+             'Body should have margin and padding reset/styling');
+  });
+
+  test('Text is readable and well-spaced', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for line-height and spacing
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body should exist in CSS');
+    const bodyStyles = bodyMatch[0];
+    assert.ok(bodyStyles.includes('line-height:') || bodyStyles.includes('font-size:'), 
+             'Body should have readability styles defined');
+    
+    // Check for margin/padding on key elements
+    assert.ok(htmlContent.includes('margin:') || htmlContent.includes('padding:'), 
+             'Spacing should be defined with margin or padding');
+  });
+
+  test('Basic reset/normalize styles are applied', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for CSS reset patterns
+    assert.ok(htmlContent.includes('box-sizing:') || htmlContent.includes('margin: 0'), 
+             'CSS should include reset/normalize styles');
+    
+    // Check for body reset
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body styles should exist');
+    const bodyStyles = bodyMatch[0];
+    assert.ok(bodyStyles.includes('margin: 0') || bodyStyles.includes('margin:0'), 
+             'Body should have margin reset');
+  });
+
+  test('Responsive design with media queries', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for media queries
+    assert.ok(htmlContent.includes('@media'), 'CSS should include responsive media queries');
+    assert.ok(htmlContent.includes('max-width') && htmlContent.includes('768px'), 
+             'Should include mobile-responsive breakpoint');
+    
+    // Check for responsive styling adjustments
+    const mediaMatch = htmlContent.match(/@media[^{]*{[^}]*}/s);
+    assert.ok(mediaMatch, 'Media query should have responsive styles');
+  });
+
+  test('HTML validation passes with enhanced CSS styling', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Verify document structure is intact
+    assert.ok(htmlContent.includes('<!DOCTYPE html>'), 'DOCTYPE should be present');
+    assert.ok(htmlContent.includes('<html'), 'HTML element should exist');
+    assert.ok(htmlContent.includes('<head>'), 'Head should exist');
+    assert.ok(htmlContent.includes('<body>'), 'Body should exist');
+    
+    // Verify CSS is properly closed
+    const styleCount = (htmlContent.match(/<style>/g) || []).length;
+    const styleCloseCount = (htmlContent.match(/<\/style>/g) || []).length;
+    assert.strictEqual(styleCount, styleCloseCount, 'Style tags should be properly closed');
+    
+    // Verify CSS syntax is valid (basic check)
+    const styleMatch = htmlContent.match(/<style[^>]*>(.*?)<\/style>/s);
+    assert.ok(styleMatch, 'Style content should exist');
+    const cssContent = styleMatch[1];
+    
+    // Check for balanced braces
+    const openBraces = (cssContent.match(/{/g) || []).length;
+    const closeBraces = (cssContent.match(/}/g) || []).length;
+    assert.strictEqual(openBraces, closeBraces, 'CSS should have balanced braces');
+  });
+});
