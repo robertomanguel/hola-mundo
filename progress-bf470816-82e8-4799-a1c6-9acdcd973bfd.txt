@@ -22,6 +22,7 @@ Started: 2026-02-15 20:37 GMT-3
 - Box-sizing border-box used as standard for predictable layout behavior
 - CSS tests validate both presence and structure of styling rules
 - Text rendering optimizations applied for better visual quality
+- Media query testing requires proper brace counting to extract complete CSS blocks from nested structures
 
 ---
 
@@ -56,6 +57,22 @@ Files changed:
 - test-html.js (added US-005 centered layout tests)
 
 Tests: 36 HTML validation and functionality tests all passing
+---
+
+## 2026-02-15 21:27 - US-006: Style and position the Earth image
+- Enhanced Earth image styling with specific width (300px desktop, responsive on mobile)
+- Implemented modern circular design with refined box-shadow and white border
+- Added display: block and margin: 0 auto for proper horizontal centering
+- Enhanced hover effects with improved transitions using cubic-bezier timing
+- Added responsive breakpoints (220px at 768px, 180px at 480px) for optimal mobile experience
+- Created comprehensive test suite with 9 tests covering all acceptance criteria including responsive design
+- **Learnings:** CSS image centering works best with display: block + margin: 0 auto for reliable cross-browser compatibility. Responsive image sizing should use specific pixel widths with max-width percentages for predictable layouts. Media query testing requires proper brace matching to extract full CSS blocks.
+
+Files changed:
+- index.html (enhanced CSS with improved earth-image styling and responsive breakpoints)
+- test-html.js (added US-006 test suite with 9 comprehensive tests)
+
+Tests: 45 HTML validation and functionality tests all passing
 ---
 
 ## 2026-02-15 20:47 - US-002: Add main heading and content structure
