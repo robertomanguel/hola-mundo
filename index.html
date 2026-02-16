@@ -27,17 +27,25 @@
             /* Better text rendering */
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
+            /* Flexbox centering for viewport - US-005 */
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
         }
         
-        /* Container layout - US-004 */
+        /* Container layout - US-004 & US-005 */
         main {
             max-width: 800px;
-            margin: 0 auto;
+            width: 100%;
+            /* Removed margin auto as flexbox handles centering - US-005 */
             padding: 2rem 1rem;
             text-align: center;
             background-color: #ffffff;
             border-radius: 8px;
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            /* Flexible sizing for centered layout - US-005 */
+            flex-shrink: 0;
         }
         
         /* Typography - US-004 */
@@ -74,17 +82,20 @@
             box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
         }
         
-        /* Responsive design - US-004 */
+        /* Responsive design - US-004 & US-005 */
         @media (max-width: 768px) {
             body {
                 padding: 10px;
                 font-size: 14px;
+                /* Maintain flexbox centering on mobile - US-005 */
+                min-height: 100vh;
             }
             
             main {
                 padding: 1.5rem 1rem;
-                margin: 0;
                 border-radius: 0;
+                /* Ensure full width on mobile within padding - US-005 */
+                max-width: none;
             }
             
             h1 {
@@ -106,6 +117,8 @@
             
             main {
                 padding: 1rem 0.5rem;
+                /* Maintain centered layout on small screens - US-005 */
+                max-width: none;
             }
         }
     </style>

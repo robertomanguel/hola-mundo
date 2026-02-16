@@ -309,3 +309,187 @@ describe('Typography and Layout Styles Tests - US-004', () => {
     assert.strictEqual(openBraces, closeBraces, 'CSS should have balanced braces');
   });
 });
+
+describe('Centered Layout Design Tests - US-005', () => {
+  let htmlContent;
+
+  test('Body uses flexbox for viewport centering', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body CSS rules should exist');
+    const bodyStyles = bodyMatch[0];
+    
+    // Check for flexbox properties
+    assert.ok(bodyStyles.includes('display:') && bodyStyles.includes('flex'), 
+             'Body should use display: flex for centering');
+    assert.ok(bodyStyles.includes('justify-content:') && bodyStyles.includes('center'), 
+             'Body should use justify-content: center for horizontal centering');
+    assert.ok(bodyStyles.includes('align-items:') && bodyStyles.includes('center'), 
+             'Body should use align-items: center for vertical centering');
+  });
+
+  test('Viewport height is utilized for vertical centering', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body CSS rules should exist');
+    const bodyStyles = bodyMatch[0];
+    
+    // Check for viewport height usage
+    assert.ok(bodyStyles.includes('min-height:') && bodyStyles.includes('100vh'), 
+             'Body should use min-height: 100vh for full viewport centering');
+  });
+
+  test('Modern CSS centering techniques are used', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check that flexbox (modern technique) is used instead of older methods
+    assert.ok(htmlContent.includes('display:') && htmlContent.includes('flex'), 
+             'Should use flexbox (modern CSS centering technique)');
+    assert.ok(htmlContent.includes('justify-content:') && htmlContent.includes('center'), 
+             'Should use justify-content for horizontal centering');
+    assert.ok(htmlContent.includes('align-items:') && htmlContent.includes('center'), 
+             'Should use align-items for vertical centering');
+    
+    // Ensure old-style centering is not the primary method
+    const mainMatch = htmlContent.match(/main\s*{[^}]*}/s);
+    assert.ok(mainMatch, 'Main element should have styles');
+    // Main should not rely on margin auto for primary centering (flexbox handles it)
+    const mainStyles = mainMatch[0];
+    assert.ok(!mainStyles.includes('margin: 0 auto'), 
+             'Main should not use margin auto as primary centering (flexbox handles centering)');
+  });
+
+  test('Content is horizontally centered on the page', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for horizontal centering mechanisms
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body styles should exist');
+    const bodyStyles = bodyMatch[0];
+    assert.ok(bodyStyles.includes('justify-content:') && bodyStyles.includes('center'), 
+             'Flexbox should center content horizontally');
+    
+    // Additional text-align centering within container
+    const mainMatch = htmlContent.match(/main\s*{[^}]*}/s);
+    assert.ok(mainMatch, 'Main container should exist');
+    const mainStyles = mainMatch[0];
+    assert.ok(mainStyles.includes('text-align:') && mainStyles.includes('center'), 
+             'Text should be centered within container');
+  });
+
+  test('Content is vertically centered in the viewport', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body styles should exist');
+    const bodyStyles = bodyMatch[0];
+    
+    // Check for vertical centering
+    assert.ok(bodyStyles.includes('align-items:') && bodyStyles.includes('center'), 
+             'Should use align-items: center for vertical centering');
+    assert.ok(bodyStyles.includes('min-height:') && bodyStyles.includes('100vh'), 
+             'Should use full viewport height for proper vertical centering');
+  });
+
+  test('Spacing is consistent and visually appealing', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for consistent spacing units
+    const spacingMatches = htmlContent.match(/padding:[^;}]*(rem|px|em)[^;}]*;/g) || [];
+    assert.ok(spacingMatches.length > 0, 'Should have consistent padding spacing');
+    
+    const marginMatches = htmlContent.match(/margin:[^;}]*(rem|px|em)[^;}]*;/g) || [];
+    // Margin is ok but not required due to flexbox centering
+    
+    // Check for main container spacing
+    const mainMatch = htmlContent.match(/main\s*{[^}]*}/s);
+    assert.ok(mainMatch, 'Main container should exist');
+    const mainStyles = mainMatch[0];
+    assert.ok(mainStyles.includes('padding:'), 'Main should have internal padding for spacing');
+    
+    // Check for consistent image spacing
+    assert.ok(htmlContent.includes('image-container') && htmlContent.includes('margin:'), 
+             'Image container should have consistent spacing');
+  });
+
+  test('Centering works on different screen sizes', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for responsive media queries
+    assert.ok(htmlContent.includes('@media'), 'Should have responsive breakpoints');
+    assert.ok(htmlContent.includes('max-width') && htmlContent.includes('768px'), 
+             'Should have mobile breakpoint');
+    
+    // Check that flexbox centering is established in body (applies to all screen sizes)
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body styles should exist');
+    const bodyStyles = bodyMatch[0];
+    assert.ok(bodyStyles.includes('display:') && bodyStyles.includes('flex'), 
+             'Body should use flexbox centering that works on all screen sizes');
+    assert.ok(bodyStyles.includes('min-height:') && bodyStyles.includes('100vh'), 
+             'Body should use viewport height for centering on all screen sizes');
+    
+    // Check that media queries exist for responsive behavior
+    assert.ok(htmlContent.includes('@media') && htmlContent.includes('480px'), 
+             'Should have additional small screen breakpoint');
+    
+    // Verify responsive adjustments don't break centering
+    assert.ok(htmlContent.includes('max-width: none') || htmlContent.includes('max-width:none'), 
+             'Mobile styles should include responsive main container adjustments');
+  });
+
+  test('Layout uses flexbox properties correctly', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const bodyMatch = htmlContent.match(/body\s*{[^}]*}/s);
+    assert.ok(bodyMatch, 'Body CSS should exist');
+    const bodyStyles = bodyMatch[0];
+    
+    // Verify flexbox implementation
+    assert.ok(bodyStyles.includes('display:') && bodyStyles.includes('flex'), 
+             'Body should use display: flex');
+    assert.ok(bodyStyles.includes('justify-content:') && bodyStyles.includes('center'), 
+             'Should use justify-content: center');
+    assert.ok(bodyStyles.includes('align-items:') && bodyStyles.includes('center'), 
+             'Should use align-items: center');
+    
+    // Check main container works with flexbox
+    const mainMatch = htmlContent.match(/main\s*{[^}]*}/s);
+    assert.ok(mainMatch, 'Main container should exist');
+    const mainStyles = mainMatch[0];
+    // Main should have width or max-width for proper flex behavior
+    assert.ok(mainStyles.includes('width:') || mainStyles.includes('max-width:'), 
+             'Main should have width constraints for proper flex sizing');
+  });
+
+  test('HTML validation passes with centered layout', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Verify document structure is intact
+    assert.ok(htmlContent.includes('<!DOCTYPE html>'), 'DOCTYPE should be present');
+    assert.ok(htmlContent.includes('<html'), 'HTML element should exist');
+    assert.ok(htmlContent.includes('<head>'), 'Head should exist');
+    assert.ok(htmlContent.includes('<body>'), 'Body should exist');
+    assert.ok(htmlContent.includes('<main>'), 'Main should exist');
+    
+    // Verify CSS is valid
+    const styleMatch = htmlContent.match(/<style[^>]*>(.*?)<\/style>/s);
+    assert.ok(styleMatch, 'Style content should exist');
+    const cssContent = styleMatch[1];
+    
+    // Check for balanced braces (CSS validity)
+    const openBraces = (cssContent.match(/{/g) || []).length;
+    const closeBraces = (cssContent.match(/}/g) || []).length;
+    assert.strictEqual(openBraces, closeBraces, 'CSS should have balanced braces');
+    
+    // Check for valid CSS properties
+    assert.ok(!cssContent.includes('undefined'), 'CSS should not have undefined values');
+    assert.ok(!cssContent.includes('null'), 'CSS should not have null values');
+    
+    // Verify flexbox CSS syntax is valid
+    assert.ok(cssContent.includes('display: flex') || cssContent.includes('display:flex'), 
+             'Flexbox syntax should be valid');
+    assert.ok(cssContent.includes('justify-content: center') || cssContent.includes('justify-content:center'), 
+             'Justify-content syntax should be valid');
+    assert.ok(cssContent.includes('align-items: center') || cssContent.includes('align-items:center'), 
+             'Align-items syntax should be valid');
+  });
+});
