@@ -9,6 +9,8 @@ Started: 2026-02-15 20:37 GMT-3
 - Repository structure is flat with root-level index.html
 - Uses semantic HTML elements (main, h1) for proper document structure
 - Language attribute set to "es" for Spanish content
+- CSS uses modern flexbox for viewport centering (body: display flex, justify-content/align-items center, min-height 100vh)
+- Responsive design maintains centering behavior across all screen sizes with media queries
 - Test suites organized by story (US-001, US-002, US-003, US-004) for traceability
 - Content validation tests verify both structure and semantic correctness
 - CSS embedded in <style> tags within HTML head for simple styling approach
@@ -33,10 +35,27 @@ Started: 2026-02-15 20:37 GMT-3
 
 Files changed:
 - index.html (created)
-- test-html.js (created) 
+- test-html.js (created)  
 - .gitignore (committed existing file)
 
 Tests: 7 HTML validation tests all passing
+---
+
+## 2026-02-15 21:17 - US-005: Implement centered layout design
+- Implemented flexbox-based centering for both horizontal and vertical alignment in viewport
+- Added display: flex, justify-content: center, and align-items: center to body element
+- Utilized min-height: 100vh for full viewport centering capability
+- Updated main container to work with flexbox layout (removed margin auto, added width and flex-shrink)
+- Enhanced responsive design to maintain centering behavior across all screen sizes  
+- Updated media queries to preserve flexbox centering on mobile and tablet devices
+- Created comprehensive test suite with 9 tests covering all acceptance criteria
+- **Learnings:** Flexbox provides modern, reliable centering that works across all viewport sizes. Using min-height: 100vh with flexbox creates true viewport centering. Main container needs width: 100% and flex-shrink: 0 for proper flex child behavior.
+
+Files changed:
+- index.html (updated CSS with flexbox centering)
+- test-html.js (added US-005 centered layout tests)
+
+Tests: 36 HTML validation and functionality tests all passing
 ---
 
 ## 2026-02-15 20:47 - US-002: Add main heading and content structure
