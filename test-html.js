@@ -493,3 +493,197 @@ describe('Centered Layout Design Tests - US-005', () => {
              'Align-items syntax should be valid');
   });
 });
+
+describe('Earth Image Styling and Positioning Tests - US-006', () => {
+  let htmlContent;
+
+  test('Image is centered horizontally within its container', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for main container centering (text-align: center)
+    const mainMatch = htmlContent.match(/main\s*{[^}]*}/s);
+    assert.ok(mainMatch, 'Main container should exist');
+    const mainStyles = mainMatch[0];
+    assert.ok(mainStyles.includes('text-align:') && mainStyles.includes('center'), 
+             'Main container should have text-align: center for horizontal centering');
+    
+    // Check for image-specific centering
+    const earthImageMatch = htmlContent.match(/\.earth-image\s*{[^}]*}/s);
+    assert.ok(earthImageMatch, 'Earth image styles should exist');
+    const earthImageStyles = earthImageMatch[0];
+    assert.ok(earthImageStyles.includes('display:') && earthImageStyles.includes('block'), 
+             'Image should use display: block for proper centering');
+    assert.ok(earthImageStyles.includes('margin:') && earthImageStyles.includes('auto'), 
+             'Image should use margin auto for horizontal centering');
+  });
+
+  test('Image has appropriate size - not too large or small', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const earthImageMatch = htmlContent.match(/\.earth-image\s*{[^}]*}/s);
+    assert.ok(earthImageMatch, 'Earth image styles should exist');
+    const earthImageStyles = earthImageMatch[0];
+    
+    // Check for specific width setting
+    assert.ok(earthImageStyles.includes('width:'), 'Image should have specific width defined');
+    const widthMatch = earthImageStyles.match(/width:\s*(\d+)px/);
+    assert.ok(widthMatch, 'Image should have pixel width defined');
+    const width = parseInt(widthMatch[1]);
+    assert.ok(width >= 200 && width <= 400, 'Image width should be reasonable (200-400px)');
+    
+    // Check for max-width responsiveness
+    assert.ok(earthImageStyles.includes('max-width:') && earthImageStyles.includes('100%'), 
+             'Image should have max-width: 100% for responsiveness');
+  });
+
+  test('Image maintains its aspect ratio', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const earthImageMatch = htmlContent.match(/\.earth-image\s*{[^}]*}/s);
+    assert.ok(earthImageMatch, 'Earth image styles should exist');
+    const earthImageStyles = earthImageMatch[0];
+    
+    // Check for proper aspect ratio maintenance
+    assert.ok(earthImageStyles.includes('height:') && earthImageStyles.includes('auto'), 
+             'Image should use height: auto to maintain aspect ratio');
+    assert.ok(earthImageStyles.includes('width:') || earthImageStyles.includes('max-width:'), 
+             'Image should have width constraint with height: auto for aspect ratio');
+  });
+
+  test('Image fits well within the overall layout', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check image container spacing
+    const imageContainerMatch = htmlContent.match(/\.image-container\s*{[^}]*}/s);
+    assert.ok(imageContainerMatch, 'Image container styles should exist');
+    const containerStyles = imageContainerMatch[0];
+    assert.ok(containerStyles.includes('margin:'), 'Image container should have margin for layout spacing');
+    assert.ok(containerStyles.includes('padding:'), 'Image container should have padding for layout spacing');
+    
+    // Check that image doesn't overflow container
+    const earthImageMatch = htmlContent.match(/\.earth-image\s*{[^}]*}/s);
+    assert.ok(earthImageMatch, 'Earth image styles should exist');
+    const earthImageStyles = earthImageMatch[0];
+    assert.ok(earthImageStyles.includes('max-width:') && earthImageStyles.includes('100%'), 
+             'Image should have max-width: 100% to prevent layout overflow');
+  });
+
+  test('Image styling is clean and modern', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const earthImageMatch = htmlContent.match(/\.earth-image\s*{[^}]*}/s);
+    assert.ok(earthImageMatch, 'Earth image styles should exist');
+    const earthImageStyles = earthImageMatch[0];
+    
+    // Check for modern circular styling
+    assert.ok(earthImageStyles.includes('border-radius:') && earthImageStyles.includes('50%'), 
+             'Image should be circular with border-radius: 50%');
+    
+    // Check for modern shadow effects
+    assert.ok(earthImageStyles.includes('box-shadow:'), 'Image should have modern box-shadow');
+    
+    // Check for smooth transitions
+    assert.ok(earthImageStyles.includes('transition:'), 'Image should have smooth transitions');
+    
+    // Check for modern border styling
+    assert.ok(earthImageStyles.includes('border:'), 'Image should have modern border styling');
+  });
+
+  test('Image hover effects are implemented', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for hover state styling
+    const hoverMatch = htmlContent.match(/\.earth-image:hover\s*{[^}]*}/s);
+    assert.ok(hoverMatch, 'Earth image should have hover effects');
+    const hoverStyles = hoverMatch[0];
+    
+    // Check for hover transform
+    assert.ok(hoverStyles.includes('transform:') && hoverStyles.includes('scale'), 
+             'Hover should include transform scale effect');
+    
+    // Check for enhanced shadow on hover
+    assert.ok(hoverStyles.includes('box-shadow:'), 'Hover should enhance box-shadow');
+  });
+
+  test('Responsive image sizing works on different screen sizes', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Check for mobile responsive styling at 768px breakpoint
+    assert.ok(htmlContent.includes('@media (max-width: 768px)'), 'Should have 768px media query breakpoint');
+    
+    // Extract the 768px media query block (from opening brace to matching closing brace)
+    const media768Start = htmlContent.indexOf('@media (max-width: 768px)');
+    const media768OpenBrace = htmlContent.indexOf('{', media768Start);
+    let braceCount = 1;
+    let pos = media768OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile768Content = htmlContent.substring(media768OpenBrace + 1, pos - 1);
+    assert.ok(mobile768Content.includes('.earth-image'), '768px breakpoint should include earth-image responsive styling');
+    
+    // Check for smallest screen responsive styling at 480px breakpoint
+    assert.ok(htmlContent.includes('@media (max-width: 480px)'), 'Should have 480px media query breakpoint');
+    
+    // Extract the 480px media query block
+    const media480Start = htmlContent.indexOf('@media (max-width: 480px)');
+    const media480OpenBrace = htmlContent.indexOf('{', media480Start);
+    braceCount = 1;
+    pos = media480OpenBrace + 1;
+    while (braceCount > 0 && pos < htmlContent.length) {
+      if (htmlContent[pos] === '{') braceCount++;
+      if (htmlContent[pos] === '}') braceCount--;
+      pos++;
+    }
+    const mobile480Content = htmlContent.substring(media480OpenBrace + 1, pos - 1);
+    assert.ok(mobile480Content.includes('.earth-image'), '480px breakpoint should include earth-image responsive styling');
+    
+    // Verify responsive properties maintain centering
+    assert.ok(htmlContent.includes('max-width:') && htmlContent.includes('%'), 
+             'Responsive image should use percentage-based max-width');
+  });
+
+  test('CSS uses modern, efficient styling techniques', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const earthImageMatch = htmlContent.match(/\.earth-image\s*{[^}]*}/s);
+    assert.ok(earthImageMatch, 'Earth image styles should exist');
+    const earthImageStyles = earthImageMatch[0];
+    
+    // Check for modern transition timing functions
+    assert.ok(earthImageStyles.includes('cubic-bezier') || earthImageStyles.includes('ease'), 
+             'Should use modern transition timing functions');
+    
+    // Check for efficient centering
+    assert.ok(earthImageStyles.includes('display:') && earthImageStyles.includes('block'), 
+             'Should use display: block for efficient image centering');
+    assert.ok(earthImageStyles.includes('margin:') && earthImageStyles.includes('auto'), 
+             'Should use margin auto for efficient centering');
+  });
+
+  test('HTML validation passes with enhanced image styling', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    
+    // Verify document structure is intact
+    assert.ok(htmlContent.includes('<!DOCTYPE html>'), 'DOCTYPE should be present');
+    assert.ok(htmlContent.includes('<html'), 'HTML element should exist');
+    assert.ok(htmlContent.includes('<head>'), 'Head should exist');
+    assert.ok(htmlContent.includes('<body>'), 'Body should exist');
+    
+    // Verify image element is still properly formed
+    const imgMatch = htmlContent.match(/<img[^>]*>/);
+    assert.ok(imgMatch, 'Image element should be properly formed');
+    
+    // Verify CSS is valid
+    const styleMatch = htmlContent.match(/<style[^>]*>(.*?)<\/style>/s);
+    assert.ok(styleMatch, 'Style content should exist');
+    const cssContent = styleMatch[1];
+    
+    // Check for balanced braces
+    const openBraces = (cssContent.match(/{/g) || []).length;
+    const closeBraces = (cssContent.match(/}/g) || []).length;
+    assert.strictEqual(openBraces, closeBraces, 'CSS should have balanced braces');
+    
+    // Check for valid image styling syntax
+    assert.ok(cssContent.includes('.earth-image'), 'CSS should include earth-image class styling');
+    assert.ok(!cssContent.includes('undefined'), 'CSS should not have undefined values');
+  });
+});

@@ -69,17 +69,28 @@
             padding: 1rem;
         }
         
+        /* Earth Image Styling - US-006 */
         .earth-image {
+            /* Appropriate sizing - not too large or small */
+            width: 300px;
             max-width: 100%;
             height: auto;
+            /* Modern circular styling */
             border-radius: 50%;
-            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.2);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                        box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            /* Clean, modern border */
+            border: 3px solid rgba(255, 255, 255, 0.8);
+            /* Centering within container */
+            display: block;
+            margin: 0 auto;
         }
         
         .earth-image:hover {
-            transform: scale(1.05);
-            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3);
+            transform: scale(1.08);
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+            border-color: rgba(255, 255, 255, 1);
         }
         
         /* Responsive design - US-004 & US-005 */
@@ -107,6 +118,11 @@
                 margin: 1.5rem 0;
                 padding: 0.5rem;
             }
+            
+            .earth-image {
+                width: 220px;
+                max-width: 90%;
+            }
         }
         
         @media (max-width: 480px) {
@@ -119,6 +135,11 @@
                 padding: 1rem 0.5rem;
                 /* Maintain centered layout on small screens - US-005 */
                 max-width: none;
+            }
+            
+            .earth-image {
+                width: 180px;
+                max-width: 85%;
             }
         }
     </style>
