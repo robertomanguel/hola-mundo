@@ -79,7 +79,8 @@ describe('Content Structure Tests - US-002', () => {
     htmlContent = fs.readFileSync('./index.html', 'utf8');
     // Verify content is not hidden by CSS or HTML attributes
     assert.ok(!htmlContent.includes('style="display:none"'), 'Content should not be hidden with display:none');
-    assert.ok(!htmlContent.includes('hidden'), 'Content should not have hidden attribute');
+    assert.ok(!htmlContent.includes('hidden="'), 'Content should not have hidden HTML attribute');
+    assert.ok(!htmlContent.includes(' hidden>'), 'Content should not have hidden HTML attribute');
     // Verify text content is present in body
     const bodyMatch = htmlContent.match(/<body[^>]*>(.*?)<\/body>/s);
     assert.ok(bodyMatch, 'Body element should exist');
@@ -972,5 +973,107 @@ describe('Mobile Responsive Design Tests - US-007', () => {
     assert.ok(cssContent.includes('touch-action:'), 'Should include touch-action properties');
     assert.ok(cssContent.includes('word-break:'), 'Should include word-break properties');
     assert.ok(cssContent.includes('hyphens:'), 'Should include hyphens properties');
+  });
+});
+
+describe('Desktop Display and Cross-Browser Compatibility Tests - US-008', () => {
+  let htmlContent;
+
+  test('CSS includes vendor prefixes for flexbox', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('-webkit-box'), 'Should include webkit flexbox prefixes');
+    assert.ok(htmlContent.includes('-ms-flexbox'), 'Should include MS flexbox prefixes');
+    assert.ok(htmlContent.includes('display: flex'), 'Should include standard flexbox');
+  });
+
+  test('CSS includes vendor prefixes for transforms', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('-webkit-transform'), 'Should include webkit transform prefixes');
+    assert.ok(htmlContent.includes('-moz-transform'), 'Should include moz transform prefixes');
+    assert.ok(htmlContent.includes('-ms-transform'), 'Should include ms transform prefixes');
+    assert.ok(htmlContent.includes('-o-transform'), 'Should include opera transform prefixes');
+  });
+
+  test('CSS includes vendor prefixes for transitions', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('-webkit-transition'), 'Should include webkit transition prefixes');
+    assert.ok(htmlContent.includes('-moz-transition'), 'Should include moz transition prefixes');
+    assert.ok(htmlContent.includes('-ms-transition'), 'Should include ms transition prefixes');
+    assert.ok(htmlContent.includes('-o-transition'), 'Should include opera transition prefixes');
+  });
+
+  test('CSS includes vendor prefixes for border-radius', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('-webkit-border-radius'), 'Should include webkit border-radius prefixes');
+    assert.ok(htmlContent.includes('-moz-border-radius'), 'Should include moz border-radius prefixes');
+  });
+
+  test('CSS includes vendor prefixes for box-shadow', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('-webkit-box-shadow'), 'Should include webkit box-shadow prefixes');
+    assert.ok(htmlContent.includes('-moz-box-shadow'), 'Should include moz box-shadow prefixes');
+  });
+
+  test('CSS includes desktop media queries for screens 1024px and larger', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('@media (min-width: 1024px)'), 'Should include desktop media query for 1024px+');
+  });
+
+  test('CSS includes large desktop media queries for screens 1440px and larger', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('@media (min-width: 1440px)'), 'Should include large desktop media query for 1440px+');
+  });
+
+  test('CSS includes overflow-x prevention for horizontal scrollbars', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('overflow-x: hidden'), 'Should prevent horizontal scrollbars with overflow-x: hidden');
+  });
+
+  test('CSS includes text-size-adjust vendor prefixes', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('-webkit-text-size-adjust'), 'Should include webkit text-size-adjust');
+    assert.ok(htmlContent.includes('-ms-text-size-adjust'), 'Should include ms text-size-adjust');
+    assert.ok(htmlContent.includes('text-size-adjust: 100%'), 'Should include standard text-size-adjust');
+  });
+
+  test('CSS includes Internet Explorer fallbacks', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('@media screen and (-ms-high-contrast'), 'Should include IE-specific media query');
+    assert.ok(htmlContent.includes('-ms-flexbox'), 'Should include IE flexbox fallback');
+  });
+
+  test('CSS includes print media styles', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('@media print'), 'Should include print media styles');
+  });
+
+  test('CSS includes reduced motion accessibility support', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('@media (prefers-reduced-motion: reduce)'), 'Should include reduced motion media query');
+  });
+
+  test('Container max-width uses calc() to prevent horizontal overflow', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('max-width: calc(100vw - 40px)'), 'Should use calc() to prevent overflow');
+  });
+
+  test('Desktop layout optimizations are present', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    // Check for increased font sizes on desktop
+    assert.ok(htmlContent.includes('font-size: 18px') && htmlContent.includes('min-width: 1024px'), 'Should increase font size for desktop');
+    // Check for larger image sizes on desktop
+    assert.ok(htmlContent.includes('width: 380px') && htmlContent.includes('min-width: 1024px'), 'Should increase image size for desktop');
+  });
+
+  test('Cross-browser font stack includes proper fallbacks', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    assert.ok(htmlContent.includes('Helvetica, sans-serif'), 'Should include comprehensive font fallback stack');
+    assert.ok(htmlContent.includes('-apple-system'), 'Should include system font support');
+  });
+
+  test('CSS has adequate media query count for desktop optimization', () => {
+    htmlContent = fs.readFileSync('./index.html', 'utf8');
+    const mediaQueries = htmlContent.match(/@media[^{]*{/g) || [];
+    assert.ok(mediaQueries.length >= 8, 'Should have at least 8 media queries including desktop optimizations');
   });
 });

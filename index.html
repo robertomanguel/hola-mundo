@@ -7,34 +7,50 @@
     <style>
         /* CSS Reset/Normalize - US-004 */
         *, *::before, *::after {
+            /* Cross-browser box-sizing - US-008 */
+            -webkit-box-sizing: border-box;
+            -moz-box-sizing: border-box;
             box-sizing: border-box;
         }
         
         html {
             line-height: 1.15;
+            /* Text size adjustment for mobile browsers - US-008 */
             -webkit-text-size-adjust: 100%;
+            -ms-text-size-adjust: 100%;
+            text-size-adjust: 100%;
         }
         
         body {
             margin: 0;
             padding: 20px;
-            /* Modern font stack - US-004 */
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            /* Modern font stack with better fallbacks - US-004 & US-008 */
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, Helvetica, sans-serif;
             font-size: 16px;
             line-height: 1.6;
             color: #333;
             background-color: #f8f9fa;
-            /* Better text rendering */
+            /* Cross-browser text rendering - US-008 */
             -webkit-font-smoothing: antialiased;
             -moz-osx-font-smoothing: grayscale;
-            /* Flexbox centering for viewport - US-005 */
+            text-rendering: optimizeLegibility;
+            /* Cross-browser flexbox centering - US-005 & US-008 */
             min-height: 100vh;
+            display: -webkit-box;
+            display: -ms-flexbox;
             display: flex;
+            -webkit-box-pack: center;
+            -ms-flex-pack: center;
             justify-content: center;
+            -webkit-box-align: center;
+            -ms-flex-align: center;
             align-items: center;
+            /* Prevent horizontal scrolling on all screen sizes - US-008 */
+            overflow-x: hidden;
+            width: 100%;
         }
         
-        /* Container layout - US-004 & US-005 */
+        /* Container layout - US-004, US-005 & US-008 */
         main {
             max-width: 800px;
             width: 100%;
@@ -42,10 +58,21 @@
             padding: 2rem 1rem;
             text-align: center;
             background-color: #ffffff;
+            /* Cross-browser border-radius - US-008 */
+            -webkit-border-radius: 8px;
+            -moz-border-radius: 8px;
             border-radius: 8px;
+            /* Cross-browser box-shadow - US-008 */
+            -webkit-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            -moz-box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             /* Flexible sizing for centered layout - US-005 */
+            -webkit-box-flex: 0;
+            -ms-flex: 0 0 auto;
             flex-shrink: 0;
+            /* Ensure no horizontal overflow - US-008 */
+            max-width: calc(100vw - 40px);
+            min-width: 320px;
         }
         
         /* Typography - US-004 */
@@ -69,15 +96,29 @@
             padding: 1rem;
         }
         
-        /* Earth Image Styling - US-006 */
+        /* Earth Image Styling - US-006 & US-008 */
         .earth-image {
             /* Appropriate sizing - not too large or small */
             width: 300px;
             max-width: 100%;
             height: auto;
-            /* Modern circular styling */
+            /* Cross-browser circular styling - US-008 */
+            -webkit-border-radius: 50%;
+            -moz-border-radius: 50%;
             border-radius: 50%;
+            /* Cross-browser box-shadow - US-008 */
+            -webkit-box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            -moz-box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15);
+            /* Cross-browser transitions - US-008 */
+            -webkit-transition: -webkit-transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                               -webkit-box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            -moz-transition: -moz-transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                            -moz-box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            -ms-transition: -ms-transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                           box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            -o-transition: -o-transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
+                          box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), 
                         box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             /* Clean, modern border */
@@ -88,9 +129,93 @@
         }
         
         .earth-image:hover {
+            /* Cross-browser transform - US-008 */
+            -webkit-transform: scale(1.08);
+            -moz-transform: scale(1.08);
+            -ms-transform: scale(1.08);
+            -o-transform: scale(1.08);
             transform: scale(1.08);
+            /* Cross-browser box-shadow - US-008 */
+            -webkit-box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
+            -moz-box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
             box-shadow: 0 12px 48px rgba(0, 0, 0, 0.25);
             border-color: rgba(255, 255, 255, 1);
+        }
+        
+        /* Desktop optimization - US-008 */
+        @media (min-width: 1024px) {
+            body {
+                padding: 40px;
+                font-size: 18px;
+                /* Better spacing for large screens */
+                line-height: 1.7;
+            }
+            
+            main {
+                max-width: 900px;
+                padding: 4rem 3rem;
+                /* Enhanced shadow for desktop */
+                -webkit-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+                -moz-box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+                box-shadow: 0 4px 20px rgba(0, 0, 0, 0.12);
+                /* Larger border radius for desktop */
+                -webkit-border-radius: 12px;
+                -moz-border-radius: 12px;
+                border-radius: 12px;
+            }
+            
+            h1 {
+                font-size: 4.5rem;
+                margin-bottom: 3rem;
+                /* Better letterspacing for large screens */
+                letter-spacing: -0.03em;
+            }
+            
+            .image-container {
+                margin: 3.5rem 0;
+                padding: 1.5rem;
+            }
+            
+            .earth-image {
+                width: 380px;
+                /* Enhanced hover effect for desktop */
+                cursor: pointer;
+            }
+            
+            .earth-image:hover {
+                -webkit-transform: scale(1.12);
+                -moz-transform: scale(1.12);
+                -ms-transform: scale(1.12);
+                -o-transform: scale(1.12);
+                transform: scale(1.12);
+            }
+        }
+        
+        /* Large desktop optimization - US-008 */
+        @media (min-width: 1440px) {
+            body {
+                padding: 60px;
+                font-size: 20px;
+            }
+            
+            main {
+                max-width: 1000px;
+                padding: 5rem 4rem;
+            }
+            
+            h1 {
+                font-size: 5rem;
+                margin-bottom: 3.5rem;
+            }
+            
+            .image-container {
+                margin: 4rem 0;
+                padding: 2rem;
+            }
+            
+            .earth-image {
+                width: 420px;
+            }
         }
         
         /* Responsive design - US-004, US-005 & US-007 */
@@ -206,7 +331,90 @@
             
             .earth-image:hover {
                 /* Reduce hover effects on very small screens */
+                -webkit-transform: scale(1.05);
+                -moz-transform: scale(1.05);
+                -ms-transform: scale(1.05);
+                -o-transform: scale(1.05);
                 transform: scale(1.05);
+            }
+        }
+        
+        /* Internet Explorer fallbacks - US-008 */
+        @media screen and (-ms-high-contrast: active), (-ms-high-contrast: none) {
+            body {
+                /* IE flexbox fallback */
+                display: -ms-flexbox;
+                -ms-flex-direction: column;
+                -ms-flex-pack: center;
+                -ms-flex-align: center;
+            }
+            
+            main {
+                /* IE width calculation fallback */
+                width: 90%;
+                max-width: 800px;
+            }
+            
+            .earth-image {
+                /* IE transition fallback - disable to prevent issues */
+                transition: none;
+                -ms-transition: none;
+            }
+        }
+        
+        /* Print styles - US-008 */
+        @media print {
+            body {
+                background-color: white;
+                color: black;
+                font-size: 12pt;
+                line-height: 1.5;
+                padding: 0;
+                display: block;
+            }
+            
+            main {
+                box-shadow: none;
+                border: 1px solid #ccc;
+                padding: 20pt;
+                border-radius: 0;
+                max-width: none;
+                width: 100%;
+            }
+            
+            h1 {
+                font-size: 24pt;
+                color: black;
+                text-shadow: none;
+                page-break-after: avoid;
+            }
+            
+            .earth-image {
+                width: 200px;
+                box-shadow: none;
+                border: 2px solid #333;
+            }
+            
+            .earth-image:hover {
+                transform: none;
+            }
+        }
+        
+        /* Reduced motion accessibility - US-008 */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
+            }
+            
+            .earth-image {
+                transition: none;
+            }
+            
+            .earth-image:hover {
+                transform: none;
             }
         }
     </style>
